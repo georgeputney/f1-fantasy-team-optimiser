@@ -174,9 +174,27 @@
     "season": 2026,
     "round": 20,
     "location": "S\u00e3o Paulo",
-    "model": 82.0,
-    "oracle": 153.0,
-    "lagged": 73.0,
-    "mean": 47.0
+    "model": 182.0,
+    "oracle": 240.0,
+    "lagged": 147.0,
+    "mean": 160.0
+  },
+  {
+    "season": 2026,
+    "round": 21,
+    "location": "Las Vegas",
+    "model": 44.0,
+    "oracle": 246.0,
+    "lagged": 87.0,
+    "mean": 120.0
+  },
+  {
+    "season": 2026,
+    "round": 22,
+    "location": "Lusail",
+    "model": 88.0,
+    "oracle": 110.0,
+    "lagged": -17.0,
+    "mean": 95.0
   }
 ]

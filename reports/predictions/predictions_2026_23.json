@@ -1,0 +1,782 @@
+{
+  "season": 2026,
+  "round": 23,
+  "circuit": "Yas Island",
+  "generated_at": "2026-11-30T06:21:08.365747",
+  "trigger": "post-race",
+  "season_rounds": 23,
+  "drivers": [
+    {
+      "driver_id": "lando_norris",
+      "constructor_id": "mclaren",
+      "expected_points": 43.393476461937176,
+      "price": 26.0,
+      "predicted_quali_position": 3,
+      "predicted_finish_position": 1,
+      "grid_position": 3,
+      "points_breakdown": {
+        "quali": 8.0,
+        "finish": 25.0,
+        "positions_gained": 2.0,
+        "overtakes": 5.87,
+        "prob_fl": 0.13928403995184657,
+        "prob_dotd": 0.11306360624187146,
+        "sprint": 0.0,
+        "sprint_position": null,
+        "sprint_overtakes": 0.0,
+        "sprint_prob_fl": 0.0
+      },
+      "mc": {
+        "p10": -2.0,
+        "p25": 25.0,
+        "median": 39.0,
+        "p75": 43.0,
+        "p90": 50.0,
+        "dnf_prob": 0.1204
+      }
+    },
+    {
+      "driver_id": "andrea_kimi_antonelli",
+      "constructor_id": "mercedes",
+      "expected_points": 36.67572638485614,
+      "price": 27.6,
+      "predicted_quali_position": 2,
+      "predicted_finish_position": 2,
+      "grid_position": 2,
+      "points_breakdown": {
+        "quali": 9.0,
+        "finish": 18.0,
+        "positions_gained": 0.0,
+        "overtakes": 6.38,
+        "prob_fl": 0.18337171111609335,
+        "prob_dotd": 0.14620092736952006,
+        "sprint": 0.0,
+        "sprint_position": null,
+        "sprint_overtakes": 0.0,
+        "sprint_prob_fl": 0.0
+      },
+      "mc": {
+        "p10": 13.0,
+        "p25": 28.0,
+        "median": 35.0,
+        "p75": 42.0,
+        "p90": 47.0,
+        "dnf_prob": 0.0146
+      }
+    },
+    {
+      "driver_id": "george_russell",
+      "constructor_id": "mercedes",
+      "expected_points": 29.29398054626632,
+      "price": 26.4,
+      "predicted_quali_position": 1,
+      "predicted_finish_position": 3,
+      "grid_position": 1,
+      "points_breakdown": {
+        "quali": 10.0,
+        "finish": 15.0,
+        "positions_gained": -2.0,
+        "overtakes": 3.86,
+        "prob_fl": 0.24141448258730092,
+        "prob_dotd": 0.0019835720393310786,
+        "sprint": 0.0,
+        "sprint_position": null,
+        "sprint_overtakes": 0.0,
+        "sprint_prob_fl": 0.0
+      },
+      "mc": {
+        "p10": 0.0,
+        "p25": 19.0,
+        "median": 27.0,
+        "p75": 32.0,
+        "p90": 39.0,
+        "dnf_prob": 0.0654
+      }
+    },
+    {
+      "driver_id": "max_verstappen",
+      "constructor_id": "red_bull",
+      "expected_points": 27.306965168496873,
+      "price": 29.5,
+      "predicted_quali_position": 4,
+      "predicted_finish_position": 4,
+      "grid_position": 4,
+      "points_breakdown": {
+        "quali": 7.0,
+        "finish": 12.0,
+        "positions_gained": 0.0,
+        "overtakes": 5.74,
+        "prob_fl": 0.10579627395757542,
+        "prob_dotd": 0.1509002428921118,
+        "sprint": 0.0,
+        "sprint_position": null,
+        "sprint_overtakes": 0.0,
+        "sprint_prob_fl": 0.0
+      },
+      "mc": {
+        "p10": -1.0,
+        "p25": 17.0,
+        "median": 25.0,
+        "p75": 31.0,
+        "p90": 37.0,
+        "dnf_prob": 0.0941
+      }
+    },
+    {
+      "driver_id": "oscar_piastri",
+      "constructor_id": "mclaren",
+      "expected_points": 25.228700538001384,
+      "price": 22.5,
+      "predicted_quali_position": 5,
+      "predicted_finish_position": 5,
+      "grid_position": 5,
+      "points_breakdown": {
+        "quali": 6.0,
+        "finish": 10.0,
+        "positions_gained": 0.0,
+        "overtakes": 7.51,
+        "prob_fl": 0.08035990043924601,
+        "prob_dotd": 0.09151015336089252,
+        "sprint": 0.0,
+        "sprint_position": null,
+        "sprint_overtakes": 0.0,
+        "sprint_prob_fl": 0.0
+      },
+      "mc": {
+        "p10": -5.0,
+        "p25": 7.0,
+        "median": 22.0,
+        "p75": 31.0,
+        "p90": 38.0,
+        "dnf_prob": 0.1416
+      }
+    },
+    {
+      "driver_id": "isack_hadjar",
+      "constructor_id": "red_bull",
+      "expected_points": 21.430244938488123,
+      "price": 15.7,
+      "predicted_quali_position": 6,
+      "predicted_finish_position": 6,
+      "grid_position": 6,
+      "points_breakdown": {
+        "quali": 5.0,
+        "finish": 8.0,
+        "positions_gained": 0.0,
+        "overtakes": 7.45,
+        "prob_fl": 0.06103914019878517,
+        "prob_dotd": 0.0369853536500274,
+        "sprint": 0.0,
+        "sprint_position": null,
+        "sprint_overtakes": 0.0,
+        "sprint_prob_fl": 0.0
+      },
+      "mc": {
+        "p10": -1.0,
+        "p25": 8.0,
+        "median": 20.0,
+        "p75": 28.0,
+        "p90": 34.0,
+        "dnf_prob": 0.0916
+      }
+    },
+    {
+      "driver_id": "lewis_hamilton",
+      "constructor_id": "ferrari",
+      "expected_points": 21.080957165259328,
+      "price": 24.7,
+      "predicted_quali_position": 8,
+      "predicted_finish_position": 7,
+      "grid_position": 8,
+      "points_breakdown": {
+        "quali": 3.0,
+        "finish": 6.0,
+        "positions_gained": 1.0,
+        "overtakes": 10.14,
+        "prob_fl": 0.035216520363477034,
+        "prob_dotd": 0.058879196162455676,
+        "sprint": 0.0,
+        "sprint_position": null,
+        "sprint_overtakes": 0.0,
+        "sprint_prob_fl": 0.0
+      },
+      "mc": {
+        "p10": 1.0,
+        "p25": 10.0,
+        "median": 21.0,
+        "p75": 28.0,
+        "p90": 34.0,
+        "dnf_prob": 0.0841
+      }
+    },
+    {
+      "driver_id": "gabriel_bortoleto",
+      "constructor_id": "audi",
+      "expected_points": 16.16380101598689,
+      "price": 5.6,
+      "predicted_quali_position": 12,
+      "predicted_finish_position": 9,
+      "grid_position": 12,
+      "points_breakdown": {
+        "quali": 0.0,
+        "finish": 2.0,
+        "positions_gained": 3.0,
+        "overtakes": 10.42,
+        "prob_fl": 0.011722561297466086,
+        "prob_dotd": 0.06265754030122289,
+        "sprint": 0.0,
+        "sprint_position": null,
+        "sprint_overtakes": 0.0,
+        "sprint_prob_fl": 0.0
+      },
+      "mc": {
+        "p10": -6.0,
+        "p25": 7.0,
+        "median": 16.0,
+        "p75": 23.0,
+        "p90": 29.0,
+        "dnf_prob": 0.1397
+      }
+    },
+    {
+      "driver_id": "charles_leclerc",
+      "constructor_id": "ferrari",
+      "expected_points": 15.272519932046768,
+      "price": 24.4,
+      "predicted_quali_position": 7,
+      "predicted_finish_position": 8,
+      "grid_position": 7,
+      "points_breakdown": {
+        "quali": 4.0,
+        "finish": 4.0,
+        "positions_gained": -1.0,
+        "overtakes": 7.01,
+        "prob_fl": 0.04636362932061777,
+        "prob_dotd": 0.07988836388405918,
+        "sprint": 0.0,
+        "sprint_position": null,
+        "sprint_overtakes": 0.0,
+        "sprint_prob_fl": 0.0
+      },
+      "mc": {
+        "p10": -4.0,
+        "p25": 5.0,
+        "median": 15.0,
+        "p75": 22.0,
+        "p90": 28.0,
+        "dnf_prob": 0.1087
+      }
+    },
+    {
+      "driver_id": "oliver_bearman",
+      "constructor_id": "haas",
+      "expected_points": 13.533138024019088,
+      "price": 3.8,
+      "predicted_quali_position": 15,
+      "predicted_finish_position": 15,
+      "grid_position": 15,
+      "points_breakdown": {
+        "quali": 0.0,
+        "finish": 0.0,
+        "positions_gained": 0.0,
+        "overtakes": 12.89,
+        "prob_fl": 0.0051372365618649555,
+        "prob_dotd": 0.059176565840043834,
+        "sprint": 0.0,
+        "sprint_position": null,
+        "sprint_overtakes": 0.0,
+        "sprint_prob_fl": 0.0
+      },
+      "mc": {
+        "p10": -7.0,
+        "p25": 8.0,
+        "median": 15.0,
+        "p75": 21.0,
+        "p90": 27.0,
+        "dnf_prob": 0.1998
+      }
+    },
+    {
+      "driver_id": "nico_hulkenberg",
+      "constructor_id": "audi",
+      "expected_points": 10.81232581991027,
+      "price": 6.0,
+      "predicted_quali_position": 13,
+      "predicted_finish_position": 14,
+      "grid_position": 13,
+      "points_breakdown": {
+        "quali": 0.0,
+        "finish": 0.0,
+        "positions_gained": -1.0,
+        "overtakes": 11.6,
+        "prob_fl": 0.008904130774351158,
+        "prob_dotd": 0.0123284512166758,
+        "sprint": 0.0,
+        "sprint_position": null,
+        "sprint_overtakes": 0.0,
+        "sprint_prob_fl": 0.0
+      },
+      "mc": {
+        "p10": -8.0,
+        "p25": 4.0,
+        "median": 11.0,
+        "p75": 17.0,
+        "p90": 23.0,
+        "dnf_prob": 0.1915
+      }
+    },
+    {
+      "driver_id": "rafael_camara",
+      "constructor_id": "haas",
+      "expected_points": 10.522845260628374,
+      "price": 4.2,
+      "predicted_quali_position": 16,
+      "predicted_finish_position": 16,
+      "grid_position": 16,
+      "points_breakdown": {
+        "quali": 0.0,
+        "finish": 0.0,
+        "positions_gained": 0.0,
+        "overtakes": 10.04,
+        "prob_fl": 0.0039021016828047032,
+        "prob_dotd": 0.04438242438003288,
+        "sprint": 0.0,
+        "sprint_position": null,
+        "sprint_overtakes": 0.0,
+        "sprint_prob_fl": 0.0
+      },
+      "mc": {
+        "p10": -7.0,
+        "p25": 8.0,
+        "median": 13.0,
+        "p75": 18.0,
+        "p90": 23.0,
+        "dnf_prob": 0.1378
+      }
+    },
+    {
+      "driver_id": "carlos_sainz",
+      "constructor_id": "williams",
+      "expected_points": 10.395693792984718,
+      "price": 7.0,
+      "predicted_quali_position": 17,
+      "predicted_finish_position": 17,
+      "grid_position": 17,
+      "points_breakdown": {
+        "quali": 0.0,
+        "finish": 0.0,
+        "positions_gained": 0.0,
+        "overtakes": 9.92,
+        "prob_fl": 0.0029639276602476897,
+        "prob_dotd": 0.04460545163822399,
+        "sprint": 0.0,
+        "sprint_position": null,
+        "sprint_overtakes": 0.0,
+        "sprint_prob_fl": 0.0
+      },
+      "mc": {
+        "p10": -6.0,
+        "p25": 8.0,
+        "median": 13.0,
+        "p75": 17.0,
+        "p90": 22.0,
+        "dnf_prob": 0.1192
+      }
+    },
+    {
+      "driver_id": "liam_lawson",
+      "constructor_id": "racing_bulls",
+      "expected_points": 10.38476251581215,
+      "price": 11.3,
+      "predicted_quali_position": 9,
+      "predicted_finish_position": 10,
+      "grid_position": 9,
+      "points_breakdown": {
+        "quali": 2.0,
+        "finish": 1.0,
+        "positions_gained": -1.0,
+        "overtakes": 8.06,
+        "prob_fl": 0.026749487145081595,
+        "prob_dotd": 0.005726764436133274,
+        "sprint": 0.0,
+        "sprint_position": null,
+        "sprint_overtakes": 0.0,
+        "sprint_prob_fl": 0.0
+      },
+      "mc": {
+        "p10": -1.0,
+        "p25": 6.0,
+        "median": 14.0,
+        "p75": 21.0,
+        "p90": 28.0,
+        "dnf_prob": 0.0913
+      }
+    },
+    {
+      "driver_id": "fernando_alonso",
+      "constructor_id": "aston_martin",
+      "expected_points": 9.337437374156302,
+      "price": 3.6,
+      "predicted_quali_position": 18,
+      "predicted_finish_position": 18,
+      "grid_position": 18,
+      "points_breakdown": {
+        "quali": 0.0,
+        "finish": 0.0,
+        "positions_gained": 0.0,
+        "overtakes": 9.03,
+        "prob_fl": 0.00225131682597955,
+        "prob_dotd": 0.028492420589650735,
+        "sprint": 0.0,
+        "sprint_position": null,
+        "sprint_overtakes": 0.0,
+        "sprint_prob_fl": 0.0
+      },
+      "mc": {
+        "p10": -12.0,
+        "p25": -6.0,
+        "median": 10.0,
+        "p75": 15.0,
+        "p90": 19.0,
+        "dnf_prob": 0.2773
+      }
+    },
+    {
+      "driver_id": "sergio_perez",
+      "constructor_id": "cadillac",
+      "expected_points": 8.78237463567788,
+      "price": 3.0,
+      "predicted_quali_position": 19,
+      "predicted_finish_position": 20,
+      "grid_position": 19,
+      "points_breakdown": {
+        "quali": 0.0,
+        "finish": 0.0,
+        "positions_gained": -1.0,
+        "overtakes": 9.5,
+        "prob_fl": 0.0017100375015613844,
+        "prob_dotd": 0.02652742606622655,
+        "sprint": 0.0,
+        "sprint_position": null,
+        "sprint_overtakes": 0.0,
+        "sprint_prob_fl": 0.0
+      },
+      "mc": {
+        "p10": -11.0,
+        "p25": -1.0,
+        "median": 10.0,
+        "p75": 15.0,
+        "p90": 19.0,
+        "dnf_prob": 0.2502
+      }
+    },
+    {
+      "driver_id": "pierre_gasly",
+      "constructor_id": "alpine",
+      "expected_points": 8.672084085113315,
+      "price": 7.2,
+      "predicted_quali_position": 11,
+      "predicted_finish_position": 11,
+      "grid_position": 11,
+      "points_breakdown": {
+        "quali": 0.0,
+        "finish": 0.0,
+        "positions_gained": 0.0,
+        "overtakes": 8.5,
+        "prob_fl": 0.015433111536130095,
+        "prob_dotd": 0.001775296975201315,
+        "sprint": 0.0,
+        "sprint_position": null,
+        "sprint_overtakes": 0.0,
+        "sprint_prob_fl": 0.0
+      },
+      "mc": {
+        "p10": -1.0,
+        "p25": 6.0,
+        "median": 12.0,
+        "p75": 20.0,
+        "p90": 26.0,
+        "dnf_prob": 0.088
+      }
+    },
+    {
+      "driver_id": "franco_colapinto",
+      "constructor_id": "alpine",
+      "expected_points": 8.283385034999739,
+      "price": 6.2,
+      "predicted_quali_position": 14,
+      "predicted_finish_position": 13,
+      "grid_position": 14,
+      "points_breakdown": {
+        "quali": 0.0,
+        "finish": 0.0,
+        "positions_gained": 1.0,
+        "overtakes": 7.15,
+        "prob_fl": 0.006763329517746692,
+        "prob_dotd": 0.006575173982227092,
+        "sprint": 0.0,
+        "sprint_position": null,
+        "sprint_overtakes": 0.0,
+        "sprint_prob_fl": 0.0
+      },
+      "mc": {
+        "p10": -9.0,
+        "p25": 4.0,
+        "median": 10.0,
+        "p75": 16.0,
+        "p90": 22.0,
+        "dnf_prob": 0.1164
+      }
+    },
+    {
+      "driver_id": "arvid_lindblad",
+      "constructor_id": "racing_bulls",
+      "expected_points": 8.234685127104228,
+      "price": 8.2,
+      "predicted_quali_position": 10,
+      "predicted_finish_position": 12,
+      "grid_position": 10,
+      "points_breakdown": {
+        "quali": 1.0,
+        "finish": 0.0,
+        "positions_gained": -2.0,
+        "overtakes": 8.9,
+        "prob_fl": 0.02031816474596863,
+        "prob_dotd": 0.013150347964454185,
+        "sprint": 0.0,
+        "sprint_position": null,
+        "sprint_overtakes": 0.0,
+        "sprint_prob_fl": 0.0
+      },
+      "mc": {
+        "p10": -8.0,
+        "p25": 4.0,
+        "median": 10.0,
+        "p75": 17.0,
+        "p90": 23.0,
+        "dnf_prob": 0.145
+      }
+    },
+    {
+      "driver_id": "alexander_albon",
+      "constructor_id": "williams",
+      "expected_points": 7.456790056312484,
+      "price": 3.0,
+      "predicted_quali_position": 20,
+      "predicted_finish_position": 21,
+      "grid_position": 20,
+      "points_breakdown": {
+        "quali": 0.0,
+        "finish": 0.0,
+        "positions_gained": -1.0,
+        "overtakes": 8.33,
+        "prob_fl": 0.0012988968158553008,
+        "prob_dotd": 0.011380108815393045,
+        "sprint": 0.0,
+        "sprint_position": null,
+        "sprint_overtakes": 0.0,
+        "sprint_prob_fl": 0.0
+      },
+      "mc": {
+        "p10": -12.0,
+        "p25": -3.0,
+        "median": 9.0,
+        "p75": 13.0,
+        "p90": 17.0,
+        "dnf_prob": 0.2526
+      }
+    },
+    {
+      "driver_id": "lance_stroll",
+      "constructor_id": "aston_martin",
+      "expected_points": 6.657932292678801,
+      "price": 3.0,
+      "predicted_quali_position": 21,
+      "predicted_finish_position": 19,
+      "grid_position": 21,
+      "points_breakdown": {
+        "quali": 0.0,
+        "finish": 0.0,
+        "positions_gained": 2.0,
+        "overtakes": 4.64,
+        "prob_fl": 0.0,
+        "prob_dotd": 0.0017932292678801164,
+        "sprint": 0.0,
+        "sprint_position": null,
+        "sprint_overtakes": 0.0,
+        "sprint_prob_fl": 0.0
+      },
+      "mc": {
+        "p10": -17.0,
+        "p25": -15.0,
+        "median": 3.0,
+        "p75": 10.0,
+        "p90": 14.0,
+        "dnf_prob": 0.4648
+      }
+    },
+    {
+      "driver_id": "valtteri_bottas",
+      "constructor_id": "cadillac",
+      "expected_points": 4.400173829263651,
+      "price": 3.0,
+      "predicted_quali_position": 22,
+      "predicted_finish_position": 22,
+      "grid_position": 22,
+      "points_breakdown": {
+        "quali": 0.0,
+        "finish": 0.0,
+        "positions_gained": 0.0,
+        "overtakes": 4.38,
+        "prob_fl": 0.0,
+        "prob_dotd": 0.0020173829263651307,
+        "sprint": 0.0,
+        "sprint_position": null,
+        "sprint_overtakes": 0.0,
+        "sprint_prob_fl": 0.0
+      },
+      "mc": {
+        "p10": -17.0,
+        "p25": -15.0,
+        "median": 5.0,
+        "p75": 9.0,
+        "p90": 12.0,
+        "dnf_prob": 0.3827
+      }
+    }
+  ],
+  "constructors": [
+    {
+      "constructor_id": "mclaren",
+      "expected_points": 83.50697699993856,
+      "price": 33.9,
+      "mc": {
+        "p10": 34.8848,
+        "p25": 50.8848,
+        "median": 68.8848,
+        "p75": 82.8848,
+        "p90": 91.8848
+      }
+    },
+    {
+      "constructor_id": "mercedes",
+      "expected_points": 80.85230693112246,
+      "price": 34.0,
+      "mc": {
+        "p10": 46.8826,
+        "p25": 60.8826,
+        "median": 73.8826,
+        "p75": 84.8826,
+        "p90": 91.8826
+      }
+    },
+    {
+      "constructor_id": "red_bull",
+      "expected_points": 63.799010106984994,
+      "price": 34.0,
+      "mc": {
+        "p10": 30.061799999999998,
+        "p25": 42.0618,
+        "median": 56.0618,
+        "p75": 68.0618,
+        "p90": 77.0618
+      }
+    },
+    {
+      "constructor_id": "ferrari",
+      "expected_points": 50.7338770973061,
+      "price": 29.3,
+      "mc": {
+        "p10": 22.3804,
+        "p25": 33.3804,
+        "median": 45.3804,
+        "p75": 57.3804,
+        "p90": 66.3804
+      }
+    },
+    {
+      "constructor_id": "audi",
+      "expected_points": 34.34772683589716,
+      "price": 12.6,
+      "mc": {
+        "p10": 10.3716,
+        "p25": 22.3716,
+        "median": 33.3716,
+        "p75": 44.3716,
+        "p90": 53.3716
+      }
+    },
+    {
+      "constructor_id": "racing_bulls",
+      "expected_points": 34.11624764291638,
+      "price": 18.6,
+      "mc": {
+        "p10": 14.4968,
+        "p25": 25.4968,
+        "median": 35.4968,
+        "p75": 45.4968,
+        "p90": 55.4968
+      }
+    },
+    {
+      "constructor_id": "haas",
+      "expected_points": 28.14618328464746,
+      "price": 11.0,
+      "mc": {
+        "p10": 7.0902,
+        "p25": 18.0902,
+        "median": 30.0902,
+        "p75": 39.0902,
+        "p90": 47.0902
+      }
+    },
+    {
+      "constructor_id": "alpine",
+      "expected_points": 22.768869120113056,
+      "price": 17.2,
+      "mc": {
+        "p10": 8.8134,
+        "p25": 18.8134,
+        "median": 28.8134,
+        "p75": 37.8134,
+        "p90": 46.8134
+      }
+    },
+    {
+      "constructor_id": "williams",
+      "expected_points": 20.0462838492972,
+      "price": 12.0,
+      "mc": {
+        "p10": 1.1938,
+        "p25": 9.1938,
+        "median": 23.1938,
+        "p75": 31.1938,
+        "p90": 37.1938
+      }
+    },
+    {
+      "constructor_id": "aston_martin",
+      "expected_points": 18.118369666835104,
+      "price": 3.0,
+      "mc": {
+        "p10": -20.877,
+        "p25": -2.877,
+        "median": 6.123,
+        "p75": 22.123,
+        "p90": 29.123
+      }
+    },
+    {
+      "constructor_id": "cadillac",
+      "expected_points": 13.16014846494153,
+      "price": 3.0,
+      "mc": {
+        "p10": -17.0224,
+        "p25": -4.0224,
+        "median": 6.9776,
+        "p75": 19.9776,
+        "p90": 25.9776
+      }
+    }
+  ]
+}
