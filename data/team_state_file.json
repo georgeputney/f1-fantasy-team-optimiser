@@ -6,7 +6,7 @@
     "andrea_kimi_antonelli",
     "sergio_perez",
     "alexander_albon",
-    "valtteri_bottas"
+    "lance_stroll"
   ],
   "constructors": [
     "mercedes",
@@ -15,20 +15,20 @@
   "doubled_driver": "max_verstappen",
   "prices": {
     "max_verstappen": 29.4,
-    "andrea_kimi_antonelli": 27.5,
+    "andrea_kimi_antonelli": 27.7,
     "sergio_perez": 3.0,
-    "alexander_albon": 3.4,
-    "valtteri_bottas": 3.0,
+    "alexander_albon": 3.8,
+    "lance_stroll": 3.0,
     "mercedes": 34.0,
     "ferrari": 29.4
   },
-  "budget_remaining": 0.0,
+  "budget_remaining": 0.2,
   "free_transfers_carried": 0,
   "driver_teams": {
     "max_verstappen": "red_bull",
     "andrea_kimi_antonelli": "mercedes",
     "sergio_perez": "cadillac",
     "alexander_albon": "williams",
-    "valtteri_bottas": "cadillac"
+    "lance_stroll": "aston_martin"
   }
 }
