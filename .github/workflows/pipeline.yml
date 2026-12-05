@@ -146,3 +146,25 @@ jobs:
             MSG="Pipeline run: $SEASON round $ROUND"
           fi
           git diff --staged --quiet || git commit -m "$MSG" && git push
+
+      # the scraper writes a screenshot and the page HTML here when f1fantasytools fails to load or
+      # comes back incomplete; data/raw/ is gitignored, so this is the only way to see it
+      - name: Upload scrape debug output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scrape-debug-${{ inputs.season }}-${{ inputs.round }}
+          path: data/raw/scrape_debug/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      # runs after the commit so predictions still publish, but turns the run red when any scrape in
+      # this run failed (the scraper only writes debug output on failure) or when the latest round past
+      # the grace period has no overtakes or DOTD, which its targets would otherwise score as 0
+      - name: Check scraped overtakes and DOTD
+        run: |
+          if [ -d data/raw/scrape_debug ]; then
+            echo "The f1fantasytools scrape failed in this run: see the scrape-debug artifact."
+            exit 1
+          fi
+          python -m app.interface.cli check-scraped-data --season ${{ inputs.season }}

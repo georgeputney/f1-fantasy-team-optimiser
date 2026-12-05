@@ -23,9 +23,9 @@ import pandas as pd
 from playwright.sync_api import sync_playwright
 
 from app.data.clean import strip_accents
-from app.data.ingest import _require_started
+from app.data.ingest import _require_started, latest_due_round
 from app.config import (
-    FASTF1_CACHE_DIR, RAW_RACE_OVERTAKES_DIR, RAW_SPRINT_OVERTAKES_DIR, RAW_DOTD_DIR,
+    FASTF1_CACHE_DIR, RAW_RACE_OVERTAKES_DIR, RAW_SPRINT_OVERTAKES_DIR, RAW_DOTD_DIR, SCRAPE_DEBUG_DIR,
 )
 
 fastf1.Cache.enable_cache(FASTF1_CACHE_DIR)
@@ -275,8 +275,45 @@ def _save_dotd(
     return len(df)
 
 
+def _check_complete(season: int, race_data: list[dict], dotd_data: list[dict]):
+    """raise if a table came back empty or lacks the latest round that should be published by now.
+
+    An empty table means the page was blocked or its layout changed; without this the scrape
+    wrote nothing, raised nothing, and every missing overtake was scored as 0.
+    """
+    if not race_data:
+        raise RuntimeError("race overtakes table came back empty (page blocked or layout changed?)")
+    if not dotd_data:
+        raise RuntimeError("DOTD table came back empty (page blocked or layout changed?)")
+
+    due = latest_due_round(season)
+    if due is None:
+        return
+
+    column = f"R{due}"
+    if all(row.get(column, "").strip() == "" for row in race_data):
+        raise RuntimeError(f"race overtakes table has nothing for {column}, which raced over the grace period ago")
+    if not any("\u2713" in row.get(column, "") for row in dotd_data):
+        raise RuntimeError(f"DOTD table has no winner for {column}, which raced over the grace period ago")
+
+
+def _save_debug(page, season: int):
+    """write a screenshot and the page HTML to SCRAPE_DEBUG_DIR so a failed CI scrape explains itself."""
+    SCRAPE_DEBUG_DIR.mkdir(parents=True, exist_ok=True)
+    try:
+        page.screenshot(path=str(SCRAPE_DEBUG_DIR / f"{season}.png"), full_page=True)
+        (SCRAPE_DEBUG_DIR / f"{season}.html").write_text(page.content())
+        print(f"  saved debug screenshot and HTML to {SCRAPE_DEBUG_DIR}")
+    except Exception as e:
+        print(f"  could not save debug output ({e})")
+
+
 def scrape_season(season: int, force: bool = False) -> dict[str, int]:
-    """scrape race/sprint overtakes and DOTD for a full season."""
+    """scrape race/sprint overtakes and DOTD for a full season.
+
+    Saves whatever the tables hold, then raises if any came back empty or is missing the
+    latest due round, after writing a screenshot and the page HTML for diagnosis.
+    """
     abbrev_map = _build_abbrev_map(season)
     counts = {"race": 0, "sprint": 0, "dotd": 0}
 
@@ -284,49 +321,55 @@ def scrape_season(season: int, force: bool = False) -> dict[str, int]:
         browser = p.chromium.launch(headless=True)
         page = browser.new_page()
 
-        print(f"loading {URL} ...")
-        page.goto(URL, wait_until="networkidle")
-        time.sleep(2)
-
-        # dismiss cookie consent popup if present
         try:
-            consent_btn = page.locator("button", has_text="Agree").first
-            if consent_btn.is_visible(timeout=3000):
-                consent_btn.click()
-                time.sleep(1)
+            print(f"loading {URL} ...")
+            page.goto(URL, wait_until="networkidle")
+            time.sleep(2)
+
+            # dismiss cookie consent popup if present
+            try:
+                consent_btn = page.locator("button", has_text="Agree").first
+                if consent_btn.is_visible(timeout=3000):
+                    consent_btn.click()
+                    time.sleep(1)
+            except Exception:
+                pass
+
+            _select_season(page, season)
+
+            # --- race overtakes ---
+            print(f"  selecting 'Race Overtakes'...")
+            _select_stat_type(page, "Race Overtakes")
+            time.sleep(0.5)
+
+            race_data = _extract_driver_table(page)
+            if race_data:
+                counts["race"] = _save_overtakes(race_data, season, abbrev_map, "race", force)
+
+            # --- sprint overtakes ---
+            print(f"  selecting 'Sprint Overtakes'...")
+            _select_stat_type(page, "Sprint Overtakes")
+            time.sleep(0.5)
+
+            sprint_data = _extract_driver_table(page)
+            if sprint_data:
+                counts["sprint"] = _save_overtakes(sprint_data, season, abbrev_map, "sprint", force)
+
+            # --- driver of the day ---
+            print(f"  selecting 'Race Driver of the Day'...")
+            _select_stat_type(page, "Race Driver of the Day")
+            time.sleep(0.5)
+
+            dotd_data = _extract_driver_table(page)
+            if dotd_data:
+                counts["dotd"] = _save_dotd(dotd_data, season, abbrev_map, force)
+
+            _check_complete(season, race_data, dotd_data)
         except Exception:
-            pass
-
-        _select_season(page, season)
-
-        # --- race overtakes ---
-        print(f"  selecting 'Race Overtakes'...")
-        _select_stat_type(page, "Race Overtakes")
-        time.sleep(0.5)
-
-        race_data = _extract_driver_table(page)
-        if race_data:
-            counts["race"] = _save_overtakes(race_data, season, abbrev_map, "race", force)
-
-        # --- sprint overtakes ---
-        print(f"  selecting 'Sprint Overtakes'...")
-        _select_stat_type(page, "Sprint Overtakes")
-        time.sleep(0.5)
-
-        sprint_data = _extract_driver_table(page)
-        if sprint_data:
-            counts["sprint"] = _save_overtakes(sprint_data, season, abbrev_map, "sprint", force)
-
-        # --- driver of the day ---
-        print(f"  selecting 'Race Driver of the Day'...")
-        _select_stat_type(page, "Race Driver of the Day")
-        time.sleep(0.5)
-
-        dotd_data = _extract_driver_table(page)
-        if dotd_data:
-            counts["dotd"] = _save_dotd(dotd_data, season, abbrev_map, force)
-
-        browser.close()
+            _save_debug(page, season)
+            raise
+        finally:
+            browser.close()
 
     return counts
 

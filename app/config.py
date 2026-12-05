@@ -23,6 +23,7 @@ RAW_RACE_OVERTAKES_DIR              = RAW_DIR / "race_overtakes"
 RAW_SPRINT_OVERTAKES_DIR            = RAW_DIR / "sprint_overtakes"
 RAW_DOTD_DIR                        = RAW_DIR / "race_dotd"
 FASTF1_CACHE_DIR                    = RAW_DIR / "fastf1_cache"
+SCRAPE_DEBUG_DIR                    = RAW_DIR / "scrape_debug"   # screenshot and HTML of f1fantasytools when a scrape fails, uploaded as a CI artifact
 
 MANUAL_DIR                          = DATA_DIR / "manual"       # manually maintained inputs
 FANTASY_PRICES_DIR                  = MANUAL_DIR / "fantasy_prices"
@@ -80,6 +81,9 @@ STARTING_PRICES_DIR                 = MANUAL_DIR / "starting_prices"  # round 1 
 PRICE_FLOOR                         = {2025: 4.5, 2026: 3.0}         # minimum asset price by season
 PRICE_CEILING                       = {2026: 34.0}                   # maximum asset price by season (none where unknown)
 
+
+# scraping
+SCRAPE_GRACE_HOURS                  = 72        # hours after a race starts before its overtakes and DOTD must be on f1fantasytools; the post-race run the next morning has found them missing (R18), and the next round's FP2 run is always more than 72 hours on
 
 # targets
 TARGET_COL                          = "fantasy_points"

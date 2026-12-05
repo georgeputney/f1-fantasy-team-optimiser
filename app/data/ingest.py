@@ -13,7 +13,7 @@ from app.config import (
     RAW_RACES_DIR, RAW_RACE_LAPS_DIR, RAW_QUALI_DIR,
     RAW_SPRINT_DIR, RAW_SPRINT_LAPS_DIR, RAW_SPRINT_QUALIFYING_DIR,
     RAW_FP3_DIR, RAW_FP2_DIR, RAW_FP1_DIR, RAW_PITSTOPS_DIR,
-    RAW_RACE_OVERTAKES_DIR, RAW_SPRINT_OVERTAKES_DIR,
+    RAW_RACE_OVERTAKES_DIR, RAW_SPRINT_OVERTAKES_DIR, SCRAPE_GRACE_HOURS,
 )
 
 fastf1.Cache.enable_cache(FASTF1_CACHE_DIR)
@@ -48,6 +48,15 @@ _TEAM_DISPLAY_TO_ID = {
 def _require_started(session):
     if session.date is not None and session.date > pd.Timestamp.now(tz="UTC").tz_localize(None):
         raise ValueError(f"{session.name} has not started yet ({session.date} UTC)")
+
+
+# latest round whose race started at least SCRAPE_GRACE_HOURS ago, so its overtakes and DOTD should
+# be published by now, or None before the first such race. Session5 is the race in both weekend formats
+def latest_due_round(season):
+    schedule = fastf1.get_event_schedule(season, include_testing=False)
+    cutoff = pd.Timestamp.now(tz="UTC").tz_localize(None) - pd.Timedelta(hours=SCRAPE_GRACE_HOURS)
+    due = schedule[schedule["Session5DateUtc"] <= cutoff]["RoundNumber"]
+    return int(due.max()) if len(due) else None
 
 
 # fetch event metadata for a single round from FastF1 and write to data/raw/events/

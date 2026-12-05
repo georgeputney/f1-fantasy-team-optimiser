@@ -12,7 +12,7 @@ from app.data.ingest import (
     get_event_metadata, get_practice_results,
     get_race_laps, get_race_results, get_qualifying_results,
     get_sprint_laps, get_sprint_results, get_sprint_qualifying_results,
-    get_dhl_pitstops, get_overtakes,
+    get_dhl_pitstops, get_overtakes, latest_due_round,
 )
 from app.data.clean import (
     clean_events, clean_practice_results,
@@ -46,10 +46,10 @@ from app.config import (
     ALL_SEASONS, VAL_SEASONS, LIVE_SEASONS, BUDGET_CAP, PRICE_LAMBDA, PRICE_LAMBDA_HORIZON, PRICE_LAMBDA_TAPER,
     INTERIM_EVENTS_DIR, INTERIM_FP1_DIR, INTERIM_FP2_DIR, INTERIM_FP3_DIR,
     INTERIM_SPRINT_QUALIFYING_DIR, INTERIM_SPRINT_DIR, INTERIM_QUALI_DIR, INTERIM_RACES_DIR,
-    INTERIM_RACE_LAPS_DIR, INTERIM_RACE_OVERTAKES_DIR,
+    INTERIM_RACE_LAPS_DIR, INTERIM_RACE_OVERTAKES_DIR, INTERIM_SPRINT_OVERTAKES_DIR, INTERIM_DOTD_DIR,
     RAW_RACE_OVERTAKES_DIR, RAW_SPRINT_OVERTAKES_DIR,
     PROCESSED_TARGETS_DIR, PROCESSED_PRICES_DIR, PROCESSED_HISTORIC_FEATURES_DIR,
-    REPORTS_DIR, PREDICTIONS_DIR, TEAM_STATE_FILE
+    REPORTS_DIR, PREDICTIONS_DIR, TEAM_STATE_FILE, SCRAPE_GRACE_HOURS,
 )
 
 logging.getLogger("fastf1").setLevel(logging.WARNING)
@@ -60,6 +60,7 @@ app = typer.Typer(no_args_is_help=True)
 # fetch raw race, qualifying, practice, and event metadata from FastF1 for the given seasons and rounds and write to data/raw/
 @app.command()
 def ingest_data(season: list[int] = typer.Option(ALL_SEASONS), round: list[int] = typer.Option(None)):
+    failed_scrapes = []
     for s in season:
 
         schedule = fastf1.get_event_schedule(s)
@@ -136,7 +137,45 @@ def ingest_data(season: list[int] = typer.Option(ALL_SEASONS), round: list[int] 
             typer.echo(f"Ingesting overtakes for season {s}...")
             get_overtakes(s)
         except Exception as e:
-            typer.echo(f"  Warning: could not fetch overtakes ({e})")
+            typer.echo(f"  Error: could not fetch overtakes and DOTD ({e})")
+            failed_scrapes.append(s)
+
+    # every FastF1 session above is allowed to fail (sessions not yet run), but a failed scrape scores
+    # every overtake and DOTD as 0, so exit non-zero once the rest of the ingest is done
+    if failed_scrapes:
+        typer.echo(f"Overtake and DOTD scrape failed for season(s) {failed_scrapes}")
+        raise typer.Exit(1)
+
+
+# fail if the latest round past the scrape grace period has no cleaned race overtakes, sprint
+# overtakes (sprint weekends only), or DOTD winner, since build-targets scores any of those missing as 0.
+# The ingest and clean steps tolerate failure so predictions still publish; this is the step that fails
+@app.command()
+def check_scraped_data(season: int = typer.Option(...)):
+    due = latest_due_round(season)
+    if due is None:
+        typer.echo(f"No {season} round is past the {SCRAPE_GRACE_HOURS}h grace period yet, so there is nothing to check.")
+        return
+
+    race_id = f"{season}_{due:02d}"
+    missing = []
+    if not (INTERIM_RACE_OVERTAKES_DIR / f"{race_id}.parquet").exists():
+        missing.append("race overtakes")
+
+    events_path = INTERIM_EVENTS_DIR / f"{race_id}.parquet"
+    is_sprint = events_path.exists() and bool(pd.read_parquet(events_path)["is_sprint"].iloc[0])
+    if is_sprint and not (INTERIM_SPRINT_OVERTAKES_DIR / f"{race_id}.parquet").exists():
+        missing.append("sprint overtakes")
+
+    dotd_path = INTERIM_DOTD_DIR / f"{season}.csv"
+    if not dotd_path.exists() or race_id not in set(pd.read_csv(dotd_path)["race_id"]):
+        missing.append("DOTD")
+
+    if missing:
+        typer.echo(f"Round {race_id} is missing {' and '.join(missing)}, which its targets score as 0.")
+        raise typer.Exit(1)
+
+    typer.echo(f"Round {race_id} has its overtakes and DOTD.")
 
 
 # clean raw parquet files for the given seasons and write validated tables to data/interim/
