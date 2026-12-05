@@ -7,6 +7,19 @@ import app.data.scoring_rules as scoring_rules
 from app.config import INTERIM_RACES_DIR, INTERIM_QUALI_DIR, INTERIM_SPRINT_DIR, INTERIM_SPRINT_QUALIFYING_DIR, INTERIM_PITSTOPS_DIR, PROCESSED_TARGETS_DIR, INTERIM_RACE_OVERTAKES_DIR, INTERIM_SPRINT_OVERTAKES_DIR
 
 
+# points the game awarded off its own rules, as published, keyed by season then round: a delta per asset
+# added after scoring, the constructor listed alongside its driver. At 2026 r19 the game scored
+# Lindblad's classified retirement (P18) as a DNF (-14, not -4); every other classified retirement that
+# season scores as a finish. At r21 it took 5 more off Bearman (20, not 25) with nothing in the results
+# or overtakes to show why, possibly a deleted qualifying lap
+POINT_RULINGS = {
+    2026: {
+        19: {"arvid_lindblad": -10, "racing_bulls": -10},
+        21: {"oliver_bearman": -5, "haas": -5},
+    },
+}
+
+
 # returns fantasy points for all drivers and constructors for a single sprint weekend
 def compute_sprint_targets(season, round_num):
     results = pd.read_parquet(INTERIM_SPRINT_DIR / f"{season}_{round_num:02d}.parquet")
@@ -73,6 +86,13 @@ def compute_qualifying_targets(season, round_num):
                 quali_position=float("nan"), q1_time=float("nan"), q2_time=float("nan"), q3_time=float("nan"),
             )
             results = pd.concat([results, missing], ignore_index=True)
+
+    # a session with no Q1 time for anyone is a feed gap, not a grid of no-time-set penalties: the
+    # source behind FastF1 published 2026 Qatar's positions with every Q1 to Q3 time blank, which scored
+    # all 22 drivers -5 and dropped their position points. Mark each classified driver as having set
+    # a Q1 time so position points and the constructor Q2/Q3 bonus (which falls back on position) apply
+    if results["q1_time"].isna().all():
+        results["q1_time"] = results["quali_position"].where(results["quali_position"].isna(), 0.0)
 
     drivers_score = results.apply(lambda row: scoring_rules.score_driver_qualifying(row["quali_position"], row["q1_time"]), axis=1)
     driver_targets = pd.DataFrame({
@@ -202,6 +222,9 @@ def compute_targets(season, round_num):
         targets = pd.concat([targets, sprint_targets]).reset_index(drop=True)
 
     targets = targets.groupby(["race_id", "season", "round", "asset_id", "asset_type"], as_index=False)["actual_fantasy_points"].sum()
+
+    rulings = POINT_RULINGS.get(season, {}).get(round_num, {})
+    targets["actual_fantasy_points"] += targets["asset_id"].map(rulings).fillna(0)
 
     schemas.fantasy_targets.validate(targets)
 

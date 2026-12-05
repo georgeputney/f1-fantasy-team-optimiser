@@ -31,10 +31,13 @@ SEAT_STINTS = {
 # rule can't produce from the final points: at r9 the game moved Gasly +0.6 and Lawson +0.2 where their
 # r6-r8 points give -0.2 and +0.6. Both moves fit their pre-penalty r6 scores (Gasly 25, Lawson 13)
 # instead, so the game looks to have priced r9 off r6 as first scored, before Gasly's post-race
-# penalty - yet r7 was priced off the corrected scores. Every later round falls out of the rule unaided
+# penalty - yet r7 was priced off the corrected scores. At r23 the game moved Williams -0.6 where its
+# r20-r22 points (3, 10, 12) give PPM 0.604 and so -0.2; rounding the average instead breaks 39 other
+# prices that season, so it is anchored as a one-off. Every other round falls out of the rule unaided
 PRICE_ANCHORS = {
     2026: {
         9: {"pierre_gasly": 12.8, "liam_lawson": 8.9},
+        23: {"williams": 13.2},
     },
 }
 
